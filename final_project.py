@@ -1,5 +1,5 @@
 """
-Created by Patrick Callaghan (2523109)
+Created by Patrick Callaghan
 
 COSC4371 Security Analytics - Final Project
 Project: #15 Variant (Safe-Guard only)
