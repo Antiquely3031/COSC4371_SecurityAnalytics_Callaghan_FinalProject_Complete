@@ -1,7 +1,7 @@
 """
 Created by Patrick Callaghan 
 
-COSC4371 Security Analytics - Final Checkpoint
+COSC4371 Security Analytics - Final Project
 Project: #15 Variant (Safe-Guard only)
 
 Obfuscation attacks:

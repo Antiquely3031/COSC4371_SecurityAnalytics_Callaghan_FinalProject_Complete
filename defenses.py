@@ -1,13 +1,20 @@
 """
 Created by Patrick Callaghan 
 
-COSC4371 Security Analytics - Final Checkpoint
+COSC4371 Security Analytics - Final Project
 Project: #15 Variant (Safe-Guard only)
 
-Defenses:
+Normalization defense: undoes encoding-level obfuscation before a prompt is scored.
 
-    
+    Step  What it does                                     Undoes
+    1     removes invisible format characters (category Cf) zero_width
+    2     applies Unicode NFKC                              full-width and other compatibility forms
+    3     maps Cyrillic and Greek look-alikes to Latin      homoglyph
+    4     decodes embedded Base64 that decodes to readable  base64, base64_wide
+          text
 
+Normalization is a test-time defense: the detector is not retrained, and each detector keeps
+its no-defense threshold.
 """
 
 import base64

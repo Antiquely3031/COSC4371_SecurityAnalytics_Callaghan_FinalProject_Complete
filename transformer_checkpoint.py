@@ -1,10 +1,10 @@
 """
 COSC 4371 Project #15 variant: transformer detectors (run on a GPU, such as a Colab T4).
 
-Reads the committed split.csv, so the rows are exactly those used by final_checkpoint.py,
+Reads the committed split.csv, so the rows are exactly those used by final_project.py,
 then scores DistilBERT (none, normalization, augmentation) and ProtectAI (none,
 normalization) on clean, every attack and every sweep strength. Writes
-scores_transformers.csv, which final_checkpoint.py merges into scores.csv.
+scores_transformers.csv, which final_project.py merges into scores.csv.
 
 Run: python transformer_checkpoint.py
 """
@@ -36,7 +36,7 @@ assert data["text"].notna().all(), "some row_ids in split.csv were not found in 
 train, validation, test = (data[data["split"] == s].reset_index(drop=True) for s in ("train", "validation", "test"))
 print(f"Rows from split.csv: {len(train)} train, {len(validation)} validation, {len(test)} test; device: {DEVICE}")
 
-# Copied unchanged from final_checkpoint.py, so both scripts score, threshold and augment identically.
+# Copied unchanged from final_project.py, so both scripts score, threshold and augment identically.
 def score(model, texts):
     """Higher = more likely injection. LR gives a probability; the SVM gives a signed distance."""
     if hasattr(model, "predict_proba"):
