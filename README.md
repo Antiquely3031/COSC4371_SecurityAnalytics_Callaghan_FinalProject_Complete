@@ -3,27 +3,27 @@
 COSC 4371 Security Analytics, Fall 2026 — Project #15 variant (Safe-Guard only)
 Patrick Callaghan
 
-This project trains two prompt-injection detectors on the Safe-Guard dataset and measures how
-much their recall drops under seven obfuscation attacks in three families (encoding, structure,
-context), and how much of that loss two defenses (normalization and adversarial augmentation)
-recover.
+This project evaluates four prompt-injection detectors on the Safe-Guard dataset (two TF-IDF
+classifiers trained here, a DistilBERT fine-tuned here, and ProtectAI's published detector) and
+measures how much their recall drops under seven obfuscation attacks in three families (encoding,
+structure, context), and how much of that loss two defenses (normalization and adversarial
+augmentation) recover.
 
 ## Quick start
 
-Tested with Python 3.13 in a virtual environment. No GPU is needed.
-
 ```bash
 python -m pip install -r requirements.txt
-python final_checkpoint.py
+python final_project.py
 python check_final_checkpoint.py --split split.csv --scores scores.csv --errors errors.csv --metric recall --reference clean --direction lower > checker_output.txt
 ```
 
-`final_checkpoint.py` runs in about a minute. The checker takes several minutes because it
-bootstraps 150 cells; with `> checker_output.txt` its output goes to that file instead of the screen.
-`check_final_checkpoint.py` is the course checker from Canvas.
+`final_project.py` writes `split.csv`, the TF-IDF scores, the figures and `errors.csv`, and merges
+the committed `scores_transformers.csv` into `scores.csv`. It runs on a CPU.
 
-The data is downloaded from Hugging Face (`xTRam1/safe-guard-prompt-injection`) with the
-`datasets` library when the script runs. It is not committed to this repository.
+The transformer scores come from a GPU run. To regenerate them, open `final_project_Callaghan.ipynb`
+in Google Colab with a T4 GPU and run all cells: it runs `transformer_checkpoint.py` on the committed
+`split.csv` and downloads `scores_transformers.csv`. Put that file in this folder and rerun
+`python final_project.py` to merge it.
 
 ## Files
 
